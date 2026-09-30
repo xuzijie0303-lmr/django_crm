@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+
+# Виртуальное окружение
+venv/
+.venv/
+
+# Редактор
+.vscode/
+.idea/

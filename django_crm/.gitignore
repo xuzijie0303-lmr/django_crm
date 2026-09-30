@@ -1,0 +1,18 @@
+ # Python
+  __pycache__/
+  *.pyc
+
+  # Django
+  db.sqlite3
+
+  # 虚拟环境
+  db.sqlite3
+
+  # 虚拟环境
+  venv/
+  .venv/
+
+  # 编辑器
+  # 编辑器
+  .vscode/
+  .idea/ 
