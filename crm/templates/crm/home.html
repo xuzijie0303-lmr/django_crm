@@ -1,0 +1,70 @@
+{% extends "crm/base.html" %}
+
+{% block title %}Главная — CRM{% endblock %}
+
+{% block content %}
+<h1>Главная</h1>
+
+<div class="cards">
+    <div class="stat">
+        <div class="num">{{ clients_count }}</div>
+        <div class="label">Клиенты</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ contacts_count }}</div>
+        <div class="label">Контакты</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ deals_count }}</div>
+        <div class="label">Сделки</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ tasks_count }}</div>
+        <div class="label">Задачи</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ open_tasks_count }}</div>
+        <div class="label">Активные задачи</div>
+    </div>
+    <div class="stat">
+        <div class="num">{{ deals_total|floatformat:2 }}</div>
+        <div class="label">Сумма сделок</div>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 18px;">
+    <h2>Быстрые действия</h2>
+    <p style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn" href="{% url 'client-create' %}">Добавить клиента</a>
+        <a class="btn" href="{% url 'contact-create' %}">Добавить контакт</a>
+        <a class="btn" href="{% url 'deal-create' %}">Добавить сделку</a>
+        <a class="btn" href="{% url 'task-create' %}">Добавить задачу</a>
+    </p>
+</div>
+
+<div class="card">
+    <h2>Ближайшие задачи</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Задача</th>
+                <th>Клиент</th>
+                <th>Срок</th>
+                <th>Приоритет</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in upcoming_tasks %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.client.name }}</td>
+                <td>{{ task.due_date|date:"d.m.Y" }}</td>
+                <td>{{ task.get_priority_display }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Активных задач нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

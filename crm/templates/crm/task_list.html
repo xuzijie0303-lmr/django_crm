@@ -1,0 +1,56 @@
+{% extends "crm/base.html" %}
+
+{% block title %}Задачи — CRM{% endblock %}
+
+{% block content %}
+<div class="top-actions">
+    <h1>Задачи</h1>
+    <a class="btn" href="{% url 'task-create' %}">Добавить задачу</a>
+</div>
+
+<form class="search-form" method="get">
+    <input type="text" name="q" value="{{ query }}"
+           placeholder="Поиск по названию, описанию, клиенту">
+    <button class="btn btn-secondary" type="submit">Найти</button>
+</form>
+
+<div class="card">
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Задача</th>
+            <th>Клиент</th>
+            <th>Сделка</th>
+            <th>Срок</th>
+            <th>Приоритет</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.title }}</td>
+            <td><a href="{% url 'client-detail' task.client.pk %}">{{ task.client.name }}</a></td>
+            <td>
+                {% if task.deal %}
+                    <a href="{% url 'deal-detail' task.deal.pk %}">{{ task.deal.title }}</a>
+                {% else %}—{% endif %}
+            </td>
+            <td>{{ task.due_date|date:"d.m.Y" }}</td>
+            <td>{{ task.get_priority_display }}</td>
+            <td>{% if task.is_done %}Выполнена{% else %}Открыта{% endif %}</td>
+            <td class="actions">
+                <a href="{% url 'task-update' task.pk %}">Изменить</a>
+                <a class="danger" href="{% url 'task-delete' task.pk %}">Удалить</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">Задачи не найдены.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

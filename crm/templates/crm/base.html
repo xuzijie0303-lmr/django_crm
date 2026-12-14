@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CRM — управление клиентами{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #f5f6fa;
+            --panel: #ffffff;
+            --accent: #2f6fed;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        header {
+            background: #1f3a8a;
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #dbe4ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        nav a:hover { color: #fff; text-decoration: underline; }
+        nav form { display: inline; }
+        nav button.link,
+        .user button.link {
+            background: none;
+            border: none;
+            color: #dbe4ff;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+            font-family: inherit;
+        }
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #c7d2fe;
+            font-size: 14px;
+        }
+        main {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 16px 40px;
+        }
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        h1 { font-size: 24px; margin: 0 0 16px; }
+        h2 { font-size: 18px; margin: 0 0 12px; }
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .btn:hover { background: #1f56c4; }
+        .btn-secondary { background: #6b7280; }
+        .btn-secondary:hover { background: #4b5563; }
+        .btn-danger { background: #dc2626; }
+        .btn-danger:hover { background: #b91c1c; }
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            font-size: 14px;
+            vertical-align: top;
+        }
+        th { background: #f8fafc; font-weight: 600; color: #374151; }
+        tr:hover td { background: #f9fafb; }
+        .actions a {
+            margin-right: 10px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .actions a.danger { color: #dc2626; }
+        input[type=text], input[type=email], input[type=password],
+        input[type=number], input[type=date], select, textarea {
+            width: 100%;
+            max-width: 420px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fff;
+        }
+        textarea { min-height: 90px; resize: vertical; }
+        form p { margin: 0 0 12px; }
+        form p label { display: block; font-size: 13px; color: #374151; margin-bottom: 4px; }
+        .helptext { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+        .form-actions { display: flex; gap: 10px; margin-top: 18px; }
+        .messages { list-style: none; padding: 0; margin: 0 0 16px; }
+        .messages li {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .errorlist { color: #dc2626; font-size: 13px; margin: 4px 0 0; padding-left: 18px; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .stat {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .stat .num { font-size: 28px; font-weight: 700; color: var(--accent); }
+        .stat .label { color: var(--muted); font-size: 13px; margin-top: 4px; }
+        .search-form { display: flex; gap: 8px; margin-bottom: 14px; align-items: center; }
+        .search-form input { max-width: 320px; }
+        .auth-card {
+            max-width: 420px;
+            margin: 30px auto;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 26px;
+        }
+        .muted { color: var(--muted); }
+        .doc-table { margin-bottom: 18px; }
+        .doc-table th { width: 220px; background: #f8fafc; }
+    </style>
+</head>
+<body>
+<header>
+    <a class="brand" href="{% url 'home' %}">CRM — управление клиентами</a>
+    {% if user.is_authenticated %}
+        <nav>
+            <a href="{% url 'home' %}">Главная</a>
+            <a href="{% url 'client-list' %}">Клиенты</a>
+            <a href="{% url 'contact-list' %}">Контакты</a>
+            <a href="{% url 'deal-list' %}">Сделки</a>
+            <a href="{% url 'task-list' %}">Задачи</a>
+        </nav>
+        <div class="user">
+            <span>{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="link">Выйти</button>
+            </form>
+        </div>
+    {% else %}
+        <nav>
+            <a href="{% url 'login' %}">Вход</a>
+            <a href="{% url 'register' %}">Регистрация</a>
+        </nav>
+    {% endif %}
+</header>
+<main>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

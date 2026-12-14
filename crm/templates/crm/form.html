@@ -1,0 +1,17 @@
+{% extends "crm/base.html" %}
+
+{% block title %}{{ title }} — CRM{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button class="btn" type="submit">Сохранить</button>
+            <a class="btn btn-secondary" href="{{ cancel_url }}">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

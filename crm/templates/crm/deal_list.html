@@ -1,0 +1,50 @@
+{% extends "crm/base.html" %}
+
+{% block title %}Сделки — CRM{% endblock %}
+
+{% block content %}
+<div class="top-actions">
+    <h1>Сделки</h1>
+    <a class="btn" href="{% url 'deal-create' %}">Добавить сделку</a>
+</div>
+
+<form class="search-form" method="get">
+    <input type="text" name="q" value="{{ query }}"
+           placeholder="Поиск по названию сделки или клиенту">
+    <button class="btn btn-secondary" type="submit">Найти</button>
+</form>
+
+<div class="card">
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Клиент</th>
+            <th>Сумма</th>
+            <th>Стадия</th>
+            <th>Дата создания</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for deal in deals %}
+        <tr>
+            <td>{{ deal.id }}</td>
+            <td><a href="{% url 'deal-detail' deal.pk %}">{{ deal.title }}</a></td>
+            <td><a href="{% url 'client-detail' deal.client.pk %}">{{ deal.client.name }}</a></td>
+            <td>{{ deal.amount }}</td>
+            <td>{{ deal.get_stage_display }}</td>
+            <td>{{ deal.created_at|date:"d.m.Y" }}</td>
+            <td class="actions">
+                <a href="{% url 'deal-update' deal.pk %}">Изменить</a>
+                <a class="danger" href="{% url 'deal-delete' deal.pk %}">Удалить</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">Сделки не найдены.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
